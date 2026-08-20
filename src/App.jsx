@@ -23,7 +23,7 @@ const pakete = [
 const portfolio = [
   {
     name: "Tischlerei Baumgartner",
-    desc: "One-Pager für einen Handwerksbetrieb — Massivholzmöbel, Ablauf, Referenzen.",
+    desc: "Handwerksbetrieb auf einer Seite: Leistungen, Ablauf, Referenzen, Kontaktformular.",
     url: "https://tischlerei-baumgartner-demo.netlify.app",
     img: "/portfolio/tischlerei.jpg",
     from: "#3a2718",
@@ -31,7 +31,7 @@ const portfolio = [
   },
   {
     name: "Wirtshaus Steiner",
-    desc: "Website für ein Gasthaus — Speisekarte, Öffnungszeiten, Reservierung.",
+    desc: "Gasthaus mit Speisekarte, Öffnungszeiten und Formular für Tischreservierungen.",
     url: "https://gastro-steiner-demo.netlify.app",
     img: "/portfolio/gastro.jpg",
     from: "#5c1a21",
@@ -40,10 +40,10 @@ const portfolio = [
 ]
 
 const ablauf = [
-  { n: "01", title: "Erste Anfrage", text: "Du schreibst mir kurz, was du brauchst — per Formular oder E-Mail. Auf Wunsch danach auch telefonisch." },
-  { n: "02", title: "Konzept & Angebot", text: "Fixpreis-Angebot basierend auf dem gewünschten Paket, keine versteckten Kosten." },
-  { n: "03", title: "Umsetzung", text: "Ich baue die Seite, du bekommst zwischendurch eine Vorschau zum Freigeben." },
-  { n: "04", title: "Übergabe & Wartung", text: "Seite geht live, optional mit laufendem Wartungs-Abo für Updates und Änderungen." },
+  { n: "01", title: "Sie schreiben mir", text: "Über das Formular oder direkt per E-Mail. Ein paar Sätze reichen. Wenn Sie lieber telefonieren, machen wir das danach aus." },
+  { n: "02", title: "Angebot", text: "Ich melde mich mit einem Fixpreis für das, was Sie brauchen. Was nicht im Angebot steht, wird auch nicht verrechnet." },
+  { n: "03", title: "Ich baue die Seite", text: "Zwischendurch bekommen Sie einen Link zur Vorschau. Änderungswünsche sind da noch problemlos möglich." },
+  { n: "04", title: "Online stellen", text: "Ich richte Domain und Hosting ein und stelle die Seite live. Auf Wunsch übernehme ich danach die Wartung." },
 ]
 
 export default function App() {
@@ -86,22 +86,22 @@ export default function App() {
             <a href="#ueber-mich">über-mich</a>
             <a href="#kontakt">kontakt</a>
           </nav>
-          <a href="#kontakt" className="btn btn-primary">Anfrage stellen</a>
+          <a href="#kontakt" className="btn btn-primary">Kontakt</a>
         </div>
       </header>
 
       <section className="hero">
         <div className="hero-inner">
-          <div className="eyebrow"><span className="dot" />verfügbar für neue projekte</div>
-          <h1>Websites für kleine Betriebe, <span className="accent">ohne Agentur-Aufpreis.</span></h1>
+          <div className="eyebrow"><span className="dot" />ich nehme gerade neue projekte an</div>
+          <h1>Websites für kleine Betriebe <span className="accent">in Wien und Umgebung.</span></h1>
           <p className="lead">
-            Ich baue schnelle, klare Websites für Handwerker, Gastro und kleine Unternehmen —
-            von der ersten Idee bis zum laufenden Betrieb. HTL-Informatik-Hintergrund,
-            direkter Kontakt, faire Preise.
+            Ich bin Liam, im letzten Jahr der HTL für Informatik, und baue Websites für
+            Handwerksbetriebe, Lokale und kleine Dienstleister. Sie reden dabei direkt mit
+            dem, der die Seite auch tatsächlich baut. Keine Agentur, keine Zwischenstellen.
           </p>
           <div className="hero-ctas">
-            <a href="#kontakt" className="btn btn-lime">Projekt anfragen</a>
-            <a href="#portfolio" className="btn btn-outline">Arbeiten ansehen</a>
+            <a href="#kontakt" className="btn btn-lime">Anfrage schicken</a>
+            <a href="#portfolio" className="btn btn-outline">Beispiele ansehen</a>
           </div>
         </div>
       </section>
@@ -110,8 +110,8 @@ export default function App() {
         <div className="wrap">
           <div className="leistungen-head">
             <div className="section-label"><span className="idx">01</span> Leistungen</div>
-            <h2 className="section-title">Feste Pakete, klare Preise.</h2>
-            <p>Kein Stundensatz-Rätselraten — du weißt vorher, was deine Website kostet.</p>
+            <h2 className="section-title">Was eine Website bei mir kostet</h2>
+            <p>Ich arbeite mit Fixpreisen. Sie wissen vor dem Start, was am Ende auf der Rechnung steht.</p>
           </div>
           <div className="pricing-grid">
             {pakete.map((p) => (
@@ -126,7 +126,8 @@ export default function App() {
             ))}
           </div>
           <p className="wartung-note">
-            + Wartungs-Abo ab € 15/Monat für laufende Updates, Änderungen und Hosting-Betreuung.
+            Dazu buchbar: Wartung ab € 15 im Monat. Damit kümmere ich mich um Updates,
+            kleine Textänderungen und darum, dass die Seite erreichbar bleibt.
           </p>
         </div>
       </section>
@@ -134,7 +135,11 @@ export default function App() {
       <section className="portfolio" id="portfolio">
         <div className="wrap">
           <div className="section-label"><span className="idx">02</span> Portfolio</div>
-          <h2 className="section-title">Zwei Beispielprojekte.</h2>
+          <h2 className="section-title">Zwei Beispiele, wie so eine Seite aussehen kann</h2>
+          <p className="portfolio-note">
+            Beides sind Demoprojekte für erfundene Betriebe. Ich habe sie gebaut, um zu
+            zeigen, wie ich arbeite, bevor ich die ersten echten Kunden habe.
+          </p>
           <div className="portfolio-grid">
             {portfolio.map((p) => (
               <a className="portfolio-card" key={p.name} href={p.url} target="_blank" rel="noreferrer">
@@ -153,7 +158,7 @@ export default function App() {
                 <div className="meta">
                   <h4>{p.name}</h4>
                   <p>{p.desc}</p>
-                  <span className="visit">→ live ansehen</span>
+                  <span className="visit">→ Seite öffnen</span>
                 </div>
               </a>
             ))}
@@ -164,7 +169,7 @@ export default function App() {
       <section className="ablauf">
         <div className="wrap">
           <div className="section-label"><span className="idx">03</span> Ablauf</div>
-          <h2 className="section-title">So läuft ein Projekt ab.</h2>
+          <h2 className="section-title">So läuft das ab</h2>
           <div className="ablauf-list">
             {ablauf.map((a) => (
               <div className="ablauf-step" key={a.n}>
@@ -185,14 +190,15 @@ export default function App() {
           </div>
           <div className="ueber-body">
             <p>
-              Ich bin im letzten Jahr der HTL Informatik und baue nebenbei Websites für
-              kleine Betriebe in der Region — angefangen hat das aus Interesse an
-              Webentwicklung, mittlerweile ist daraus ein kleines, ernsthaftes Angebot
-              geworden.
+              Ich bin 18, im letzten Jahrgang der HTL für Informatik, und programmiere seit
+              ein paar Jahren. Irgendwann ist mir aufgefallen, wie viele Betriebe in meiner
+              Umgebung entweder gar keine Website haben oder eine, die seit zehn Jahren
+              niemand mehr angegriffen hat. Daraus ist das hier entstanden.
             </p>
             <p>
-              Ich übernehme jedes Projekt selbst, von der Planung bis zum Deployment —
-              kein Callcenter, keine Zwischenstationen, direkter Kontakt mit mir.
+              Ich mache jedes Projekt selbst, vom ersten Entwurf bis zum Livegang. Das heißt
+              für Sie: eine Ansprechperson, kurze Wege, und jemand, der auch in einem Jahr
+              noch weiß, wie die Seite aufgebaut ist.
             </p>
             <div className="ueber-tags">
               <span>React</span>
@@ -214,8 +220,11 @@ export default function App() {
         <div className="wrap kontakt-inner">
           <div className="kontakt-info">
             <div className="section-label"><span className="idx">05</span> Kontakt</div>
-            <h2 className="section-title">Projekt anfragen.</h2>
-            <p>Kurze Beschreibung reicht — ich melde mich innerhalb von 1–2 Tagen zurück.</p>
+            <h2 className="section-title">Schreiben Sie mir</h2>
+            <p>
+              Ein paar Sätze zu Ihrem Betrieb und dem, was Sie brauchen, genügen fürs Erste.
+              Ich antworte normalerweise innerhalb von ein bis zwei Tagen.
+            </p>
             <div className="kontakt-detail">
               liam.daxboeck@gmail.com<br />
               Wien
@@ -223,8 +232,8 @@ export default function App() {
           </div>
           {sent ? (
             <div className="form-success">
-              <p>Danke, deine Anfrage ist angekommen.</p>
-              <p>Ich melde mich innerhalb von 1–2 Tagen zurück.</p>
+              <p>Danke, Ihre Nachricht ist angekommen.</p>
+              <p>Ich melde mich in den nächsten ein bis zwei Tagen bei Ihnen.</p>
             </div>
           ) : (
             <form
@@ -246,17 +255,17 @@ export default function App() {
                 <input id="email" type="email" name="email" required />
               </div>
               <div className="field">
-                <label htmlFor="art">Art der Anfrage</label>
+                <label htmlFor="art">Worum geht es?</label>
                 <select id="art" name="art" defaultValue="" required>
-                  <option value="" disabled>Bitte wählen</option>
+                  <option value="" disabled>Bitte auswählen</option>
                   <option>Neue Website</option>
-                  <option>Redesign / Überarbeitung</option>
-                  <option>Wartung bestehender Seite</option>
-                  <option>Sonstiges</option>
+                  <option>Bestehende Seite überarbeiten</option>
+                  <option>Wartung einer bestehenden Seite</option>
+                  <option>Etwas anderes</option>
                 </select>
               </div>
               <div className="field">
-                <label htmlFor="nachricht">Nachricht</label>
+                <label htmlFor="nachricht">Ihre Nachricht</label>
                 <textarea id="nachricht" name="nachricht" required />
               </div>
               {error && <p className="form-error">{error}</p>}
@@ -266,7 +275,7 @@ export default function App() {
                 disabled={sending}
                 style={{ marginTop: "10px", alignSelf: "flex-start" }}
               >
-                {sending ? "Wird gesendet…" : "Anfrage senden"}
+                {sending ? "Wird gesendet…" : "Nachricht senden"}
               </button>
             </form>
           )}

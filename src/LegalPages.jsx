@@ -101,7 +101,7 @@ export function Datenschutz({ onBack }) {
 
       <h3 style={{ fontFamily: "Space Grotesk", fontSize: "1.2rem" }}>Hosting</h3>
       <p>
-        {"{{Hosting-Anbieter, z.B. Netlify Inc.}}"} — Details zum jeweiligen
+        {"{{Hosting-Anbieter, z.B. Netlify Inc.}}"}. Details zum jeweiligen
         Auftragsverarbeitungsvertrag auf Anfrage.
       </p>
     </LegalShell>
