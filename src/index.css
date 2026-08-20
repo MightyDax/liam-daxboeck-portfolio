@@ -290,3 +290,16 @@ footer { background: var(--ink-950); color: var(--slate-400); border-top: 1px so
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Formular-Status ---------- */
+.form-success {
+  border: 1px solid var(--lime-400);
+  border-radius: 4px;
+  padding: 28px 24px;
+}
+.form-success p { margin: 0 0 8px; color: var(--paper-50); }
+.form-success p:last-child { margin: 0; color: var(--slate-400); font-size: 0.92rem; }
+
+.form-error { color: #ff8a7a; font-size: 0.88rem; margin: 4px 0 0; }
+
+.kontakt-form button:disabled { opacity: 0.6; cursor: default; }

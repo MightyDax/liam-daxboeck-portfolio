@@ -48,6 +48,29 @@ const ablauf = [
 
 export default function App() {
   const [page, setPage] = useState("home")
+  const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState("")
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setSending(true)
+    setError("")
+    const data = new FormData(e.target)
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data).toString(),
+      })
+      if (!res.ok) throw new Error()
+      setSent(true)
+    } catch {
+      setError("Senden fehlgeschlagen. Bitte schreib mir direkt an liam.daxboeck@gmail.com")
+    } finally {
+      setSending(false)
+    }
+  }
 
   if (page === "impressum") return <Impressum onBack={() => setPage("home")} />
   if (page === "datenschutz") return <Datenschutz onBack={() => setPage("home")} />
@@ -198,33 +221,55 @@ export default function App() {
               Wien
             </div>
           </div>
-          <form className="kontakt-form" onSubmit={(e) => e.preventDefault()}>
-            <div className="field">
-              <label htmlFor="name">Name</label>
-              <input id="name" type="text" name="name" required />
+          {sent ? (
+            <div className="form-success">
+              <p>Danke, deine Anfrage ist angekommen.</p>
+              <p>Ich melde mich innerhalb von 1–2 Tagen zurück.</p>
             </div>
-            <div className="field">
-              <label htmlFor="email">E-Mail</label>
-              <input id="email" type="email" name="email" required />
-            </div>
-            <div className="field">
-              <label htmlFor="art">Art der Anfrage</label>
-              <select id="art" name="art" defaultValue="">
-                <option value="" disabled>Bitte wählen</option>
-                <option>Neue Website</option>
-                <option>Redesign / Überarbeitung</option>
-                <option>Wartung bestehender Seite</option>
-                <option>Sonstiges</option>
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="nachricht">Nachricht</label>
-              <textarea id="nachricht" name="nachricht" required />
-            </div>
-            <button type="submit" className="btn btn-lime" style={{ marginTop: "10px", alignSelf: "flex-start" }}>
-              Anfrage senden
-            </button>
-          </form>
+          ) : (
+            <form
+              className="kontakt-form"
+              name="anfrage"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              onSubmit={handleSubmit}
+            >
+              <input type="hidden" name="form-name" value="anfrage" />
+              <p hidden><input name="bot-field" /></p>
+              <div className="field">
+                <label htmlFor="name">Name</label>
+                <input id="name" type="text" name="name" required />
+              </div>
+              <div className="field">
+                <label htmlFor="email">E-Mail</label>
+                <input id="email" type="email" name="email" required />
+              </div>
+              <div className="field">
+                <label htmlFor="art">Art der Anfrage</label>
+                <select id="art" name="art" defaultValue="" required>
+                  <option value="" disabled>Bitte wählen</option>
+                  <option>Neue Website</option>
+                  <option>Redesign / Überarbeitung</option>
+                  <option>Wartung bestehender Seite</option>
+                  <option>Sonstiges</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="nachricht">Nachricht</label>
+                <textarea id="nachricht" name="nachricht" required />
+              </div>
+              {error && <p className="form-error">{error}</p>}
+              <button
+                type="submit"
+                className="btn btn-lime"
+                disabled={sending}
+                style={{ marginTop: "10px", alignSelf: "flex-start" }}
+              >
+                {sending ? "Wird gesendet…" : "Anfrage senden"}
+              </button>
+            </form>
+          )}
         </div>
       </section>
 
